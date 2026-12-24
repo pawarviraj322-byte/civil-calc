@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineer Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🏗️ Civil Toolkit</h1>
+    <p>Your Civil Engineering Companion</p>
+</header>
+
+<main>
+
+<div id="home">
+    <h2>Engineering Calculators</h2>
+
+    <div class="grid">
+
+        <div class="card" onclick="showCalculator('concrete')">
+            🧱<br>Concrete Calculator
+        </div>
+
+        <div class="card" onclick="showCalculator('cement')">
+            🪨<br>Cement Calculator
+        </div>
+
+        <div class="card" onclick="showCalculator('steel')">
+            🔩<br>Steel Calculator
+        </div>
+      <div class="card" onclick="showCalculator('bbs')">
+    📋<br>BBS Calculator
+      </div>
+
+    </div>
+</div>
+
+<div id="concrete" class="calculator" style="display:none">
+    <h2>Concrete Calculator</h2>
+
+    <label>Length (m)</label>
+    <input type="number" id="length">
+
+    <label>Width (m)</label>
+    <input type="number" id="width">
+
+    <label>Depth (m)</label>
+    <input type="number" id="depth">
+
+    <button onclick="calculateConcrete()">Calculate</button>
+    <button class="clear" onclick="clearFields()">Clear</button>
+
+    <div id="result"></div>
+</div>
+
+<div id="cement" class="calculator" style="display:none">
+    <h2>Cement Calculator</h2>
+
+    <label>Concrete Volume (m³)</label>
+    <input type="number" id="cvolume">
+
+    <label>Concrete Grade</label>
+    <select id="grade">
+        <option value="M10">M10</option>
+        <option value="M15">M15</option>
+        <option value="M20">M20</option>
+    </select>
+
+    <button onclick="calculateCement()">Calculate</button>
+    <button class="clear" onclick="clearCement()">Clear</button>
+
+    <div id="cementResult"></div>
+</div>
+
+<div id="steel" class="calculator" style="display:none">
+
+    <h2>Steel Weight Calculator</h2>
+
+    <label>Bar Diameter (mm)</label>
+    <input type="number" id="diameter" placeholder="Example: 12">
+
+    <label>Bar Length (metres)</label>
+    <input type="number" id="barLength" placeholder="Example: 12">
+
+    <label>Number of Bars</label>
+    <input type="number" id="barCount" placeholder="Example: 10">
+
+    <button onclick="calculateSteel()">Calculate</button>
+
+    <button class="clear" onclick="clearSteel()">Clear</button>
+
+    <div id="steelResult"></div>
+
+</div>
+  <div id="bbs" class="calculator" style="display:none">
+
+    <h2>Bar Bending Schedule</h2>
+
+    <label>Bar Mark</label>
+    <input type="text" id="barMark" placeholder="Example: B1">
+
+    <label>Bar Diameter (mm)</label>
+    <input type="number" id="bbsDiameter" placeholder="12">
+
+    <label>Bar Shape</label>
+    <select id="barShape">
+        <option value="straight">Straight Bar</option>
+        <option value="lshape">L Shape</option>
+        <option value="ushape">U Shape</option>
+    </select>
+
+    <label>Length A (m)</label>
+    <input type="number" id="lengthA">
+
+    <label>Length B (m)</label>
+    <input type="number" id="lengthB" value="0">
+
+    <label>Number of Bars</label>
+    <input type="number" id="bbsCount">
+
+    <button onclick="calculateBBS()">Calculate BBS</button>
+
+    <button class="clear" onclick="clearBBS()">Clear</button>
+    
+<button onclick="printBBS()">Print BBS Report</button>
+    <div id="bbsResult"></div>
+    <hr>
+
+<h3>BBS Calculation History</h3>
+
+<div id="bbsHistory"></div>
+
+    <button class="clear" onclick="deleteBBSHistory()">
+    Delete All History
+    </button>
+
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
