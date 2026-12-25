@@ -1,192 +1,34 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Civil Engineer Toolkit</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a"><title>Civil Calc | Civil Engineering Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="topbar"><a class="brand" href="#" onclick="goHome();return false"><span class="brand-icon">⌂</span><span><strong>CIVIL<span>CALC</span></strong><small>ENGINEERING TOOLKIT</small></span></a><span class="topbar-tag">BUILT FOR THE FIELD</span></header>
+<main class="page-wrap">
+<section id="home"><div class="hero"><div class="eyebrow"><span></span> YOUR SITE COMPANION</div><h1>Build smarter.<br><span>Calculate faster.</span></h1><p>Practical civil engineering calculators, all in one place.</p><div class="hero-meta"><span>✦ Simple to use</span><span>✦ Quick results</span><span>✦ Mobile friendly</span></div></div>
+<div class="section-heading"><div><span class="section-kicker">TOOLS & UTILITIES</span><h2>Engineering calculators</h2></div><span class="tool-count">05 TOOLS</span></div>
+<div class="grid">
+<button class="card" onclick="showCalculator('concrete')"><span class="card-icon blue">▦</span><span class="card-copy"><strong>Concrete Calculator</strong><small>Wet & dry concrete volume</small></span><span class="card-arrow">↗</span></button>
+<button class="card" onclick="showCalculator('cement')"><span class="card-icon amber">▤</span><span class="card-copy"><strong>Cement Calculator</strong><small>Cement, sand & aggregate</small></span><span class="card-arrow">↗</span></button>
+<button class="card" onclick="showCalculator('steel')"><span class="card-icon green">⌁</span><span class="card-copy"><strong>Steel Weight</strong><small>Rebar weight & total length</small></span><span class="card-arrow">↗</span></button>
+<button class="card" onclick="showCalculator('bbs')"><span class="card-icon violet">▣</span><span class="card-copy"><strong>BBS Calculator</strong><small>Bar bending schedule</small></span><span class="card-arrow">↗</span></button>
+<button class="card" onclick="showCalculator('unit')"><span class="card-icon cyan">⇄</span><span class="card-copy"><strong>Unit Converter</strong><small>Length, area & volume</small></span><span class="card-arrow">↗</span></button>
+</div><div class="note-strip"><span>ⓘ</span><p>Check project specifications and applicable standards before using calculated quantities for construction.</p></div></section>
 
-<header>
-    <h1>🏗️ Civil Toolkit</h1>
-    <p>Your Civil Engineering Companion</p>
-</header>
+<section id="concrete" class="calculator" style="display:none"><button class="back-button" onclick="goHome()">← Back to tools</button><div class="calc-heading"><span class="card-icon blue">▦</span><div><span class="section-kicker">VOLUME & QUANTITY</span><h2>Concrete Calculator</h2></div></div>
+<label for="length">Length <small>(metres)</small></label><input type="number" id="length" min="0" step="any" placeholder="e.g. 5"><label for="width">Width <small>(metres)</small></label><input type="number" id="width" min="0" step="any" placeholder="e.g. 3"><label for="depth">Depth <small>(metres)</small></label><input type="number" id="depth" min="0" step="any" placeholder="e.g. 0.15"><div class="button-row"><button onclick="calculateConcrete()">Calculate volume</button><button class="clear" onclick="clearFields()">Clear</button></div><div id="result" class="result-box"></div></section>
 
-<main>
+<section id="cement" class="calculator" style="display:none"><button class="back-button" onclick="goHome()">← Back to tools</button><div class="calc-heading"><span class="card-icon amber">▤</span><div><span class="section-kicker">MATERIAL ESTIMATE</span><h2>Cement Calculator</h2></div></div>
+<label for="cvolume">Concrete volume <small>(m³)</small></label><input type="number" id="cvolume" min="0" step="any" placeholder="Enter concrete volume"><label for="grade">Concrete grade</label><select id="grade"><option value="M10">M10</option><option value="M15">M15</option><option value="M20">M20</option></select><div class="button-row"><button onclick="calculateCement()">Calculate materials</button><button class="clear" onclick="clearCement()">Clear</button></div><div id="cementResult" class="result-box"></div><p class="fine-print">Indicative estimate using nominal mix proportions and a dry-volume factor of 1.54.</p></section>
 
-<div id="home">
-    <h2>Engineering Calculators</h2>
+<section id="steel" class="calculator" style="display:none"><button class="back-button" onclick="goHome()">← Back to tools</button><div class="calc-heading"><span class="card-icon green">⌁</span><div><span class="section-kicker">REINFORCEMENT</span><h2>Steel Weight Calculator</h2></div></div>
+<label for="diameter">Bar diameter <small>(mm)</small></label><input type="number" id="diameter" min="0" step="any" placeholder="e.g. 12"><label for="barLength">Bar length <small>(metres)</small></label><input type="number" id="barLength" min="0" step="any" placeholder="e.g. 12"><label for="barCount">Number of bars</label><input type="number" id="barCount" min="1" step="1" placeholder="e.g. 10"><div class="button-row"><button onclick="calculateSteel()">Calculate weight</button><button class="clear" onclick="clearSteel()">Clear</button></div><div id="steelResult" class="result-box"></div></section>
 
-    <div class="grid">
+<section id="bbs" class="calculator" style="display:none"><button class="back-button" onclick="goHome()">← Back to tools</button><div class="calc-heading"><span class="card-icon violet">▣</span><div><span class="section-kicker">REINFORCEMENT DETAILING</span><h2>Bar Bending Schedule</h2></div></div>
+<label for="barMark">Bar mark</label><input type="text" id="barMark" placeholder="e.g. B1"><label for="bbsDiameter">Bar diameter <small>(mm)</small></label><input type="number" id="bbsDiameter" min="0" step="any" placeholder="e.g. 12"><label for="barShape">Bar shape</label><select id="barShape"><option value="straight">Straight bar</option><option value="lshape">L shape</option><option value="ushape">U shape</option></select><label for="lengthA">Length A <small>(metres)</small></label><input type="number" id="lengthA" min="0" step="any" placeholder="Enter length A"><label for="lengthB">Length B <small>(metres)</small></label><input type="number" id="lengthB" min="0" step="any" value="0"><label for="bbsCount">Number of bars</label><input type="number" id="bbsCount" min="1" step="1" placeholder="Enter quantity"><div class="button-row"><button onclick="calculateBBS()">Calculate BBS</button><button class="clear" onclick="clearBBS()">Clear</button></div><button class="secondary-button" onclick="printBBS()">Print BBS report</button><div id="bbsResult" class="result-box"></div><div class="history-heading"><h3>Calculation history</h3><button class="text-button" onclick="deleteBBSHistory()">Delete all</button></div><div id="bbsHistory"></div></section>
 
-        <div class="card" onclick="showCalculator('concrete')">
-            🧱<br>Concrete Calculator
-        </div>
-
-        <div class="card" onclick="showCalculator('cement')">
-            🪨<br>Cement Calculator
-        </div>
-
-        <div class="card" onclick="showCalculator('steel')">
-            🔩<br>Steel Calculator
-        </div>
-      <div class="card" onclick="showCalculator('bbs')">
-    📋<br>BBS Calculator
-      </div>
-
-    </div>
-<div class="card" onclick="showCalculator('unit')">
-    📏<br>Unit Converter
-</div>
-</div>
-
-<div id="concrete" class="calculator" style="display:none">
-
-<button onclick="document.getElementById('home').style.display='block'; document.querySelectorAll('.calculator').forEach(c => c.style.display='none')">
-← Back to Home
-</button>
-    <h2>Concrete Calculator</h2>
-
-    <label>Length (m)</label>
-    <input type="number" id="length">
-
-    <label>Width (m)</label>
-    <input type="number" id="width">
-
-    <label>Depth (m)</label>
-    <input type="number" id="depth">
-
-    <button onclick="calculateConcrete()">Calculate</button>
-    <button class="clear" onclick="clearFields()">Clear</button>
-
-    <div id="result"></div>
-</div>
-
-<div id="cement" class="calculator" style="display:none">
-    <h2>Cement Calculator</h2>
-
-    <label>Concrete Volume (m³)</label>
-    <input type="number" id="cvolume">
-
-    <label>Concrete Grade</label>
-    <select id="grade">
-        <option value="M10">M10</option>
-        <option value="M15">M15</option>
-        <option value="M20">M20</option>
-    </select>
-
-    <button onclick="calculateCement()">Calculate</button>
-    <button class="clear" onclick="clearCement()">Clear</button>
-
-    <div id="cementResult"></div>
-</div>
-
-<div id="steel" class="calculator" style="display:none">
-
-    <h2>Steel Weight Calculator</h2>
-
-    <label>Bar Diameter (mm)</label>
-    <input type="number" id="diameter" placeholder="Example: 12">
-
-    <label>Bar Length (metres)</label>
-    <input type="number" id="barLength" placeholder="Example: 12">
-
-    <label>Number of Bars</label>
-    <input type="number" id="barCount" placeholder="Example: 10">
-
-    <button onclick="calculateSteel()">Calculate</button>
-
-    <button class="clear" onclick="clearSteel()">Clear</button>
-
-    <div id="steelResult"></div>
-
-</div>
-  <div id="bbs" class="calculator" style="display:none">
-
-    <h2>Bar Bending Schedule</h2>
-
-    <label>Bar Mark</label>
-    <input type="text" id="barMark" placeholder="Example: B1">
-
-    <label>Bar Diameter (mm)</label>
-    <input type="number" id="bbsDiameter" placeholder="12">
-
-    <label>Bar Shape</label>
-    <select id="barShape">
-        <option value="straight">Straight Bar</option>
-        <option value="lshape">L Shape</option>
-        <option value="ushape">U Shape</option>
-    </select>
-
-    <label>Length A (m)</label>
-    <input type="number" id="lengthA">
-
-    <label>Length B (m)</label>
-    <input type="number" id="lengthB" value="0">
-
-    <label>Number of Bars</label>
-    <input type="number" id="bbsCount">
-
-    <button onclick="calculateBBS()">Calculate BBS</button>
-
-    <button class="clear" onclick="clearBBS()">Clear</button>
-    
-<button onclick="printBBS()">Print BBS Report</button>
-    <div id="bbsResult"></div>
-    <hr>
-
-<h3>BBS Calculation History</h3>
-
-<div id="bbsHistory"></div>
-
-    <button class="clear" onclick="deleteBBSHistory()">
-    Delete All History
-    </button>
-
-  </div>
-<div id="unit" class="calculator" style="display:none">
-
-<h2>📏 Unit Converter</h2>
-
-<label>Enter Value</label>
-<input type="number" id="unitValue" placeholder="Enter value">
-
-<label>Convert From</label>
-<select id="unitFrom">
-<option value="m">Meter</option>
-<option value="mm">Millimeter</option>
-<option value="ft">Feet</option>
-<option value="m2">Square Meter</option>
-<option value="ft2">Square Feet</option>
-<option value="m3">Cubic Meter</option>
-<option value="ft3">Cubic Feet</option>
-</select>
-
-<label>Convert To</label>
-<select id="unitTo">
-<option value="mm">Millimeter</option>
-<option value="m">Meter</option>
-<option value="ft">Feet</option>
-<option value="m2">Square Meter</option>
-<option value="ft2">Square Feet</option>
-<option value="m3">Cubic Meter</option>
-<option value="ft3">Cubic Feet</option>
-</select>
-
-<button onclick="convertUnit()">Convert</button>
-
-<h3 id="unitResult">Result will appear here</h3>
-
-<button onclick="document.getElementById('home').style.display='block'; document.querySelectorAll('.calculator').forEach(c => c.style.display='none')">
-← Back to Home
-</button>
-
-</div>
-
-</main>
-
-<script src="script.js"></script>
-
-</body>
-</html>
+<section id="unit" class="calculator" style="display:none"><button class="back-button" onclick="goHome()">← Back to tools</button><div class="calc-heading"><span class="card-icon cyan">⇄</span><div><span class="section-kicker">QUICK CONVERSION</span><h2>Unit Converter</h2></div></div>
+<label for="unitValue">Enter value</label><input type="number" id="unitValue" step="any" placeholder="Enter a value"><label for="unitFrom">Convert from</label><select id="unitFrom"><option value="m">Metre (m)</option><option value="mm">Millimetre (mm)</option><option value="ft">Feet (ft)</option><option value="m2">Square metre (m²)</option><option value="ft2">Square feet (ft²)</option><option value="m3">Cubic metre (m³)</option><option value="ft3">Cubic feet (ft³)</option></select><label for="unitTo">Convert to</label><select id="unitTo"><option value="mm">Millimetre (mm)</option><option value="m">Metre (m)</option><option value="ft">Feet (ft)</option><option value="m2">Square metre (m²)</option><option value="ft2">Square feet (ft²)</option><option value="m3">Cubic metre (m³)</option><option value="ft3">Cubic feet (ft³)</option></select><button onclick="convertUnit()">Convert units</button><h3 id="unitResult" class="result-box">Your result will appear here.</h3></section>
+</main><footer>© 2026 CIVIL CALC <span>MADE FOR BETTER BUILDING</span></footer><script src="script.js"></script></body></html>
