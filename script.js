@@ -683,10 +683,10 @@ loadProjectDashboard();
 
 // Material cost estimator using user-entered local rates.
 function calculateMaterialRates(){
- const pairs=[["Cement","rateCementQty","rateCementPrice","bag"],["Sand","rateSandQty","rateSandPrice","m³"],["Aggregate","rateAggregateQty","rateAggregatePrice","m³"],["Steel","rateSteelQty","rateSteelPrice","kg"]];
+ const pairs=[["Cement","rateCementQty","rateCementPrice","bags"],["River sand","rateSandQty","rateSandPrice","100 CFT"],["Aggregate","rateAggregateQty","rateAggregatePrice","CFT"],["Steel","rateSteelQty","rateSteelPrice","kg"]];
  let total=0,rows=[];
  for(const [name,qid,pid,unit] of pairs){
-  const q=Number(document.getElementById(qid).value),p=Number(document.getElementById(pid).value);
+  const q=Number(document.getElementById(qid).value||0),p=Number(document.getElementById(pid).value);
   if(!Number.isFinite(q)||q<0||!Number.isFinite(p)||p<0){document.getElementById("ratesResult").textContent="Enter valid quantities and rates (zero is allowed).";return;}
   const amount=q*p;total+=amount;rows.push(name+": "+q+" "+unit+" × ₹"+p.toLocaleString("en-IN")+" = ₹"+amount.toLocaleString("en-IN",{maximumFractionDigits:2}));
  }
@@ -727,3 +727,43 @@ function convertLandArea(){
  const sqft=value*toSqFt[unit],fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:4});
  out.innerHTML="<strong>Converted land area</strong><br>"+fmt(sqft)+" sq ft<br>"+fmt(sqft/1089)+" guntha<br>"+fmt(sqft/43560)+" acre<br>"+fmt(sqft/107639.104167)+" hectare<br>"+fmt(sqft/10.7639104167)+" m²";
 }
+
+const civilQuiz=[
+{q:"What is the unit of concrete volume?",o:["m²","m³","kg","mm"],a:1,e:"Volume is measured in cubic metres (m³)."},
+{q:"Approximate steel bar unit-weight formula?",o:["D² ÷ 162","D × 162","162 ÷ D","D² × 162"],a:0,e:"A common site estimate is diameter² ÷ 162 kg/m, diameter in mm."},
+{q:"How much does a standard cement bag weigh?",o:["25 kg","40 kg","50 kg","60 kg"],a:2,e:"A standard cement bag is commonly 50 kg."},
+{q:"Which tool checks whether a surface is horizontal?",o:["Plumb bob","Spirit level","Screw gauge","Compass"],a:1,e:"A spirit level checks whether a surface is level."},
+{q:"What does BBS stand for?",o:["Building Base Survey","Bar Bending Schedule","Beam Balance Sheet","Basic Building Standard"],a:1,e:"BBS means Bar Bending Schedule."},
+{q:"1 guntha is commonly equal to how many square feet?",o:["900","1,000","1,089","1,200"],a:2,e:"A commonly used conversion is 1 guntha = 1,089 sq ft."},
+{q:"Which test checks fresh concrete workability?",o:["Slump test","Impact test","Bend test","Soundness test"],a:0,e:"The slump test is commonly used to assess fresh concrete consistency."},
+{q:"What is the area of a rectangle?",o:["Length + width","2 × length × width","Length × width","Length ÷ width"],a:2,e:"Rectangle area = length × width."}
+];
+let quizIndex=0,quizPoints=0,quizAnswered=false;
+function renderQuiz(){
+ const item=civilQuiz[quizIndex];if(!item)return;
+ document.getElementById("quizProgress").textContent="Question "+(quizIndex+1)+" of "+civilQuiz.length;
+ document.getElementById("quizScore").textContent="⭐ "+quizPoints+" points";
+ document.getElementById("quizProgressBar").style.width=(quizIndex/civilQuiz.length*100)+"%";
+ document.getElementById("quizQuestion").textContent=item.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("quizNext").disabled=true;
+ document.getElementById("quizNext").textContent=quizIndex===civilQuiz.length-1?"See my score →":"Next question →";
+ quizAnswered=false;
+ document.getElementById("quizOptions").innerHTML=item.o.map((option,i)=>'<button type="button" class="quiz-option" onclick="answerQuiz('+i+')">'+String.fromCharCode(65+i)+'. '+option+'</button>').join("");
+}
+function answerQuiz(choice){
+ if(quizAnswered)return;quizAnswered=true;const item=civilQuiz[quizIndex],buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add("correct");if(i===choice&&choice!==item.a)b.classList.add("wrong");});
+ if(choice===item.a){quizPoints+=10;document.getElementById("quizFeedback").textContent="✅ Correct! +10 points. "+item.e;}
+ else document.getElementById("quizFeedback").textContent="❌ Not quite. "+item.e;
+ document.getElementById("quizScore").textContent="⭐ "+quizPoints+" points";
+ document.getElementById("quizNext").disabled=false;
+ document.getElementById("quizProgressBar").style.width=((quizIndex+1)/civilQuiz.length*100)+"%";
+}
+function nextQuizQuestion(){
+ if(!quizAnswered)return;
+ if(quizIndex<civilQuiz.length-1){quizIndex++;renderQuiz();}
+ else{document.getElementById("quizQuestion").textContent="Quiz completed!";document.getElementById("quizOptions").innerHTML="";document.getElementById("quizFeedback").textContent="🏆 You scored "+quizPoints+" out of "+civilQuiz.length*10+" points. Great work!";document.getElementById("quizNext").disabled=true;document.getElementById("quizProgress").textContent="Completed";document.getElementById("quizProgressBar").style.width="100%";}
+}
+function restartQuiz(){quizIndex=0;quizPoints=0;renderQuiz();}
+renderQuiz();
