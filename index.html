@@ -8,7 +8,7 @@
 <header class="topbar"><a class="brand" href="#" onclick="goHome();return false"><span class="brand-icon">⌂</span><span><strong>CIVIL<span>CALC</span></strong><small>ENGINEERING TOOLKIT</small></span></a><span class="topbar-tag">BUILT FOR THE FIELD</span></header>
 <main class="page-wrap">
 <section id="home"><div class="hero"><div class="eyebrow"><span></span> YOUR SITE COMPANION</div><h1>Build smarter.<br><span>Calculate faster.</span></h1><p>Practical civil engineering calculators, all in one place.</p><div class="hero-meta"><span>✦ Simple to use</span><span>✦ Quick results</span><span>✦ Mobile friendly</span></div></div>
-<div class="section-heading"><div><span class="section-kicker">TOOLS & UTILITIES</span><h2>Engineering calculators</h2></div><span class="tool-count">20 TOOLS</span></div>
+<div class="section-heading"><div><span class="section-kicker">TOOLS & UTILITIES</span><h2>Engineering calculators</h2></div><span class="tool-count">22 TOOLS</span></div>
 <div class="tool-finder">
 <label class="search-label" for="toolSearch">FIND A CALCULATOR</label>
 <input id="toolSearch" type="search" placeholder="Search concrete, steel, bricks..." oninput="filterTools()" autocomplete="off">
@@ -19,7 +19,7 @@
 <button class="filter-chip" type="button" data-filter="finishing" aria-pressed="false" onclick="setToolFilter('finishing',this)">Finishing</button>
 <button class="filter-chip" type="button" data-filter="planning" aria-pressed="false" onclick="setToolFilter('planning',this)">Planning</button>
 <button class="filter-chip" type="button" data-filter="utilities" aria-pressed="false" onclick="setToolFilter('utilities',this)">Utilities</button>
-</div><p id="toolSearchStatus" class="search-status" aria-live="polite">Showing all 20 calculators</p></div><div class="grid" id="toolsGrid">
+</div><p id="toolSearchStatus" class="search-status" aria-live="polite">Showing all 22 calculators</p></div><div class="grid" id="toolsGrid">
 <button class="card" data-category="materials" onclick="showCalculator('concrete')"><span class="card-icon blue">▦</span><span class="card-copy"><strong>🧱 Concrete Calculator</strong><small>Wet & dry concrete volume</small></span><span class="card-arrow">↗</span></button>
 <button class="card" data-category="materials" onclick="showCalculator('cement')"><span class="card-icon amber">▤</span><span class="card-copy"><strong>🧪 Cement Calculator</strong><small>Cement, sand & aggregate</small></span><span class="card-arrow">↗</span></button>
 <button class="card" data-category="structure" onclick="showCalculator('steel')"><span class="card-icon green">⌁</span><span class="card-copy"><strong>🔩 Steel Weight</strong><small>Rebar weight & total length</small></span><span class="card-arrow">↗</span></button>
@@ -79,7 +79,7 @@
 <label for="landValue">Enter area</label><input type="number" id="landValue" min="0" step="any" placeholder="Enter land area">
 <label for="landUnit">Unit</label><select id="landUnit"><option value="sqft">Square feet (sq ft)</option><option value="guntha">Guntha</option><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="sqm">Square metre (m²)</option></select>
 <div class="button-row"><button onclick="convertLandArea()">🔄 Convert area</button><button class="clear" onclick="document.getElementById('landValue').value='';document.getElementById('landResult').innerHTML=''">🧹 Clear</button></div><div id="landResult" class="result-box"></div><p class="fine-print">Guntha conversion uses 1 guntha = 1,089 sq ft; local land records and conventions may vary. Verify official measurements.</p></section>
-</main><footer>© 2026 CIVIL CALC <span>MADE FOR BETTER BUILDING</span></footer><script src="script.js?v=20261225-2"></script><script>
+</main><footer>© 2026 CIVIL CALC <span>MADE FOR BETTER BUILDING</span></footer><script src="script.js?v=20261225-3"></script><script>
 function calculateArea(){
  const l=parseFloat(document.getElementById("areaLength").value);
  const w=parseFloat(document.getElementById("areaWidth").value);
