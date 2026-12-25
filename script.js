@@ -643,3 +643,80 @@ function addPdfButtons(){
  });
 }
 addPdfButtons();
+
+
+// Project dashboard: stored locally on this device.
+function saveProjectDashboard(){
+ const name=document.getElementById("projectName").value.trim();
+ const budget=Number(document.getElementById("projectBudget").value);
+ const spent=Number(document.getElementById("projectSpent").value);
+ const progress=Number(document.getElementById("projectProgress").value);
+ const out=document.getElementById("dashboardResult");
+ if(!name||!Number.isFinite(budget)||budget<=0||!Number.isFinite(spent)||spent<0||!Number.isInteger(progress)||progress<0||progress>100){out.textContent="Enter a project name, a positive budget, spending (0 or more), and progress from 0 to 100.";return;}
+ const data={name,budget,spent,progress};
+ localStorage.setItem("civilProjectDashboard",JSON.stringify(data));
+ renderProjectDashboard(data);
+}
+function renderProjectDashboard(data){
+ const fmt=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+ const balance=data.budget-data.spent;
+ document.getElementById("dashboardResult").innerHTML="<strong>"+escapeReportText(data.name)+"</strong><br>Budget: "+fmt(data.budget)+"<br>Spent: "+fmt(data.spent)+"<br>Remaining: "+fmt(balance)+"<br>Work progress: "+data.progress+"%"+(balance<0?"<br><strong>⚠️ Spending is over budget.</strong>":"");
+}
+function loadProjectDashboard(){
+ try{const data=JSON.parse(localStorage.getItem("civilProjectDashboard")||"null");if(!data)return;
+ document.getElementById("projectName").value=data.name;document.getElementById("projectBudget").value=data.budget;document.getElementById("projectSpent").value=data.spent;document.getElementById("projectProgress").value=data.progress;renderProjectDashboard(data);}catch(e){}
+}
+function clearProjectDashboard(){
+ if(!confirm("Clear the saved project details on this device?"))return;
+ localStorage.removeItem("civilProjectDashboard");
+ ["projectName","projectBudget","projectSpent","projectProgress"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("dashboardResult").innerHTML="";
+}
+loadProjectDashboard();
+
+// Material cost estimator using user-entered local rates.
+function calculateMaterialRates(){
+ const pairs=[["Cement","rateCementQty","rateCementPrice","bag"],["Sand","rateSandQty","rateSandPrice","m³"],["Aggregate","rateAggregateQty","rateAggregatePrice","m³"],["Steel","rateSteelQty","rateSteelPrice","kg"]];
+ let total=0,rows=[];
+ for(const [name,qid,pid,unit] of pairs){
+  const q=Number(document.getElementById(qid).value),p=Number(document.getElementById(pid).value);
+  if(!Number.isFinite(q)||q<0||!Number.isFinite(p)||p<0){document.getElementById("ratesResult").textContent="Enter valid quantities and rates (zero is allowed).";return;}
+  const amount=q*p;total+=amount;rows.push(name+": "+q+" "+unit+" × ₹"+p.toLocaleString("en-IN")+" = ₹"+amount.toLocaleString("en-IN",{maximumFractionDigits:2}));
+ }
+ document.getElementById("ratesResult").innerHTML=rows.join("<br>")+"<br><strong>Estimated material total: ₹"+total.toLocaleString("en-IN",{maximumFractionDigits:2})+"</strong>";
+}
+function clearMaterialRates(){
+ ["rateCementQty","rateCementPrice","rateSandQty","rateSandPrice","rateAggregateQty","rateAggregatePrice","rateSteelQty","rateSteelPrice"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("ratesResult").innerHTML="";
+}
+
+// Searchable civil engineering formula reference.
+const civilFormulaData=[
+ ["Rectangle area","Area = Length × Width","m²"],
+ ["Triangle area","Area = ½ × Base × Height","m²"],
+ ["Circle area","Area = π × Radius²","m²"],
+ ["Cuboid volume","Volume = Length × Width × Height","m³"],
+ ["Concrete dry volume guide","Dry volume ≈ Wet volume × 1.54","m³ (approximate)"],
+ ["Steel unit weight","Weight per metre ≈ Diameter² ÷ 162","kg/m; diameter in mm"],
+ ["Steel total weight","Total weight = Unit weight × Total bar length","kg"],
+ ["Wall plaster area","Area = Wall length × Wall height × Number of sides","m²"],
+ ["Road layer volume","Volume = Road length × Road width × Layer thickness","m³; thickness in metres"],
+ ["Cement bags","Bags ≈ Cement volume × 1440 ÷ 50","50 kg bags; approximate"]
+];
+function renderFormulaList(query=""){
+ const box=document.getElementById("formulaList");if(!box)return;
+ const q=query.toLowerCase();
+ const matches=civilFormulaData.filter(x=>x.join(" ").toLowerCase().includes(q));
+ box.innerHTML=matches.length?matches.map(x=>'<div class="formula-item"><strong>'+escapeReportText(x[0])+'</strong><br>'+escapeReportText(x[1])+'<small>'+escapeReportText(x[2])+'</small></div>').join(""):"No matching formulas found.";
+}
+function filterFormulaList(){renderFormulaList(document.getElementById("formulaSearch").value);}
+renderFormulaList();
+
+// Land conversion base unit is square feet. 1 guntha = 1,089 sq ft.
+function convertLandArea(){
+ const value=Number(document.getElementById("landValue").value),unit=document.getElementById("landUnit").value,out=document.getElementById("landResult");
+ const toSqFt={sqft:1,guntha:1089,acre:43560,hectare:107639.104167,sqm:10.7639104167};
+ if(!Number.isFinite(value)||value<=0){out.textContent="Enter a positive land area.";return;}
+ const sqft=value*toSqFt[unit],fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:4});
+ out.innerHTML="<strong>Converted land area</strong><br>"+fmt(sqft)+" sq ft<br>"+fmt(sqft/1089)+" guntha<br>"+fmt(sqft/43560)+" acre<br>"+fmt(sqft/107639.104167)+" hectare<br>"+fmt(sqft/10.7639104167)+" m²";
+}
