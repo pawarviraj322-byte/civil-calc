@@ -1,17 +1,20 @@
 // Navigation
 function showCalculator(name) {
-
     document.getElementById("home").style.display = "none";
-
-    document.getElementById("concrete").style.display = "none";
-
-    document.getElementById("cement").style.display = "none";
-
-    document.getElementById("steel").style.display = "none";
-
-    document.getElementById(name).style.display = "block";
+    document.querySelectorAll(".calculator").forEach(function (panel) {
+        panel.style.display = "none";
+    });
+    const target = document.getElementById(name);
+    if (target) target.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
+function goHome() {
+    document.querySelectorAll(".calculator").forEach(function (panel) {
+        panel.style.display = "none";
+    });
+    document.getElementById("home").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 // Concrete Calculator
 function calculateConcrete() {
