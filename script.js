@@ -463,6 +463,35 @@ function deleteBBSHistory() {
 
 }
 
+const newToolFields = {
+brick:["wallLength","wallHeight","wallThickness","unitLength","unitHeight","unitDepth"],
+column:["colWidth","colDepth","colHeight","colCount"], excavation:["excLength","excWidth","excDepth"],
+plaster:["plasterLength","plasterHeight","plasterSides","plasterThickness"],
+paint:["paintLength","paintHeight","paintCoats","paintCoverage"],
+tile:["floorLength","floorWidth","tileLength","tileWidth","tileWaste"],
+road:["roadLength","roadWidth","roadThickness"],
+footing:["footLength","footWidth","footDepth","footCount"],
+staircase:["stairWidth","stepCount","stepRise","stepGoing","waistThickness"],
+cost:["builtArea","rateSqm","extraCost"]};
+function clearNewTool(name){(newToolFields[name]||[]).forEach(id=>document.getElementById(id).value="");document.getElementById(name+"Result").innerHTML="";}
+function calculateNewTool(name){
+const v=id=>Number(document.getElementById(id).value), good=(...a)=>a.every(x=>Number.isFinite(x)&&x>0);
+const out=document.getElementById(name+"Result");let x=[],n=0;
+switch(name){
+case "brick":{let [l,h,t,a,b,c]=newToolFields.brick.map(v);if(!good(l,h,t,a,b,c))break;let vol=l*h*t,unit=((a+10)*(b+10)*(c+10))/1e9;n=Math.ceil(vol/unit);x=["Wall volume: "+vol.toFixed(3)+" m³","Estimated units: "+n.toLocaleString(),"With 5% allowance: "+Math.ceil(n*1.05).toLocaleString()];break;}
+case "column":{let [w,d,h,c]=newToolFields.column.map(v);if(!good(w,d,h,c)||!Number.isInteger(c))break;n=w*d*h*c;x=["Total concrete: "+n.toFixed(3)+" m³","Dry volume guide (×1.54): "+(n*1.54).toFixed(3)+" m³"];break;}
+case "excavation":{let [l,w,d]=newToolFields.excavation.map(v);if(!good(l,w,d))break;n=l*w*d;x=["Excavation volume: "+n.toFixed(3)+" m³","With 10% allowance: "+(n*1.1).toFixed(3)+" m³"];break;}
+case "plaster":{let [l,h,s,t]=newToolFields.plaster.map(v);if(!good(l,h,s,t)||!Number.isInteger(s))break;let area=l*h*s;n=area*t/1000;x=["Plaster area: "+area.toFixed(2)+" m²","Wet mortar volume: "+n.toFixed(3)+" m³","Dry mortar guide (×1.33): "+(n*1.33).toFixed(3)+" m³"];break;}
+case "paint":{let [l,h,c,cov]=newToolFields.paint.map(v);if(!good(l,h,c,cov)||!Number.isInteger(c))break;n=l*h*c/cov;x=["Paintable area: "+(l*h).toFixed(2)+" m²","Coats: "+c,"Estimated paint: "+n.toFixed(2)+" litres"];break;}
+case "tile":{let [l,w,a,b,p]=newToolFields.tile.map(v);if(!good(l,w,a,b)||!Number.isFinite(p)||p<0)break;n=Math.ceil(l*w/((a/1000)*(b/1000))*(1+p/100));x=["Floor area: "+(l*w).toFixed(2)+" m²","Tiles including wastage: "+n.toLocaleString()+" nos"];break;}
+case "road":{let [l,w,t]=newToolFields.road.map(v);if(!good(l,w,t))break;n=l*w*t/1000;x=["Road layer volume: "+n.toFixed(3)+" m³","Road area: "+(l*w).toFixed(2)+" m²"];break;}
+case "footing":{let [l,w,d,c]=newToolFields.footing.map(v);if(!good(l,w,d,c)||!Number.isInteger(c))break;n=l*w*d*c;x=["Volume per footing: "+(l*w*d).toFixed(3)+" m³","Total concrete: "+n.toFixed(3)+" m³"];break;}
+case "staircase":{let [w,c,r,g,t]=newToolFields.staircase.map(v);if(!good(w,c,r,g,t)||!Number.isInteger(c))break;r/=1000;g/=1000;t/=1000;let waist=w*Math.sqrt((c*g)**2+(c*r)**2)*t,steps=w*.5*r*g*c;n=waist+steps;x=["Waist slab volume: "+waist.toFixed(3)+" m³","Step volume: "+steps.toFixed(3)+" m³","Total concrete: "+n.toFixed(3)+" m³"];break;}
+case "cost":{let [a,r,e]=newToolFields.cost.map(v);if(!good(a,r)||!Number.isFinite(e)||e<0)break;n=a*r+e;x=["Base estimate: ₹"+(a*r).toLocaleString("en-IN"),"Additional cost: ₹"+e.toLocaleString("en-IN"),"Estimated total: ₹"+n.toLocaleString("en-IN")];break;}
+}
+out.innerHTML=x.length?x.join("<br>"):"Please enter valid values in all fields.";
+}
+
 function convertUnit() {
 
     let value = parseFloat(document.getElementById("unitValue").value);
