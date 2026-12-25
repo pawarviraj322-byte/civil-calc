@@ -1,13 +1,20 @@
-// Navigation
+// Navigation (explicitly expose handlers for mobile browsers)
 function showCalculator(name) {
-    document.getElementById("home").style.display = "none";
+    const home = document.getElementById("home");
+    const target = document.getElementById(name);
+    if (!home || !target) {
+        console.error("Calculator section not found:", name);
+        return;
+    }
     document.querySelectorAll(".calculator").forEach(function (panel) {
         panel.style.display = "none";
     });
-    const target = document.getElementById(name);
-    if (target) target.style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    home.style.display = "none";
+    target.style.display = "block";
+    target.scrollIntoView({ behavior: "auto", block: "start" });
+    window.scrollTo(0, 0);
 }
+window.showCalculator = showCalculator;
 function goHome() {
     document.querySelectorAll(".calculator").forEach(function (panel) {
         panel.style.display = "none";
