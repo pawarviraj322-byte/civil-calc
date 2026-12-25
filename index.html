@@ -145,6 +145,44 @@
     </button>
 
   </div>
+<div id="unit" class="calculator" style="display:none">
+
+<h2>📏 Unit Converter</h2>
+
+<label>Enter Value</label>
+<input type="number" id="unitValue" placeholder="Enter value">
+
+<label>Convert From</label>
+<select id="unitFrom">
+<option value="m">Meter</option>
+<option value="mm">Millimeter</option>
+<option value="ft">Feet</option>
+<option value="m2">Square Meter</option>
+<option value="ft2">Square Feet</option>
+<option value="m3">Cubic Meter</option>
+<option value="ft3">Cubic Feet</option>
+</select>
+
+<label>Convert To</label>
+<select id="unitTo">
+<option value="mm">Millimeter</option>
+<option value="m">Meter</option>
+<option value="ft">Feet</option>
+<option value="m2">Square Meter</option>
+<option value="ft2">Square Feet</option>
+<option value="m3">Cubic Meter</option>
+<option value="ft3">Cubic Feet</option>
+</select>
+
+<button onclick="convertUnit()">Convert</button>
+
+<h3 id="unitResult">Result will appear here</h3>
+
+<button onclick="document.getElementById('home').style.display='block'; document.querySelectorAll('.calculator').forEach(c => c.style.display='none')">
+← Back to Home
+</button>
+
+</div>
 
 </main>
 
