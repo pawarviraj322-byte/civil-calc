@@ -465,31 +465,79 @@ function deleteBBSHistory() {
 
 const newToolFields = {
 brick:["wallLength","wallHeight","wallThickness","unitLength","unitHeight","unitDepth"],
-column:["colWidth","colDepth","colHeight","colCount"], excavation:["excLength","excWidth","excDepth"],
+column:["colWidth","colDepth","colHeight","colCount"],
+excavation:["excLength","excWidth","excDepth"],
 plaster:["plasterLength","plasterHeight","plasterSides","plasterThickness"],
 paint:["paintLength","paintHeight","paintCoats","paintCoverage"],
 tile:["floorLength","floorWidth","tileLength","tileWidth","tileWaste"],
 road:["roadLength","roadWidth","roadThickness"],
 footing:["footLength","footWidth","footDepth","footCount"],
 staircase:["stairWidth","stepCount","stepRise","stepGoing","waistThickness"],
-cost:["builtArea","rateSqm","extraCost"]};
-function clearNewTool(name){(newToolFields[name]||[]).forEach(id=>document.getElementById(id).value="");document.getElementById(name+"Result").innerHTML="";}
-function calculateNewTool(name){
-const v=id=>Number(document.getElementById(id).value), good=(...a)=>a.every(x=>Number.isFinite(x)&&x>0);
-const out=document.getElementById(name+"Result");let x=[],n=0;
-switch(name){
-case "brick":{let [l,h,t,a,b,c]=newToolFields.brick.map(v);if(!good(l,h,t,a,b,c))break;let vol=l*h*t,unit=((a+10)*(b+10)*(c+10))/1e9;n=Math.ceil(vol/unit);x=["Wall volume: "+vol.toFixed(3)+" m³","Estimated units: "+n.toLocaleString(),"With 5% allowance: "+Math.ceil(n*1.05).toLocaleString()];break;}
-case "column":{let [w,d,h,c]=newToolFields.column.map(v);if(!good(w,d,h,c)||!Number.isInteger(c))break;n=w*d*h*c;x=["Total concrete: "+n.toFixed(3)+" m³","Dry volume guide (×1.54): "+(n*1.54).toFixed(3)+" m³"];break;}
-case "excavation":{let [l,w,d]=newToolFields.excavation.map(v);if(!good(l,w,d))break;n=l*w*d;x=["Excavation volume: "+n.toFixed(3)+" m³","With 10% allowance: "+(n*1.1).toFixed(3)+" m³"];break;}
-case "plaster":{let [l,h,s,t]=newToolFields.plaster.map(v);if(!good(l,h,s,t)||!Number.isInteger(s))break;let area=l*h*s;n=area*t/1000;x=["Plaster area: "+area.toFixed(2)+" m²","Wet mortar volume: "+n.toFixed(3)+" m³","Dry mortar guide (×1.33): "+(n*1.33).toFixed(3)+" m³"];break;}
-case "paint":{let [l,h,c,cov]=newToolFields.paint.map(v);if(!good(l,h,c,cov)||!Number.isInteger(c))break;n=l*h*c/cov;x=["Paintable area: "+(l*h).toFixed(2)+" m²","Coats: "+c,"Estimated paint: "+n.toFixed(2)+" litres"];break;}
-case "tile":{let [l,w,a,b,p]=newToolFields.tile.map(v);if(!good(l,w,a,b)||!Number.isFinite(p)||p<0)break;n=Math.ceil(l*w/((a/1000)*(b/1000))*(1+p/100));x=["Floor area: "+(l*w).toFixed(2)+" m²","Tiles including wastage: "+n.toLocaleString()+" nos"];break;}
-case "road":{let [l,w,t]=newToolFields.road.map(v);if(!good(l,w,t))break;n=l*w*t/1000;x=["Road layer volume: "+n.toFixed(3)+" m³","Road area: "+(l*w).toFixed(2)+" m²"];break;}
-case "footing":{let [l,w,d,c]=newToolFields.footing.map(v);if(!good(l,w,d,c)||!Number.isInteger(c))break;n=l*w*d*c;x=["Volume per footing: "+(l*w*d).toFixed(3)+" m³","Total concrete: "+n.toFixed(3)+" m³"];break;}
-case "staircase":{let [w,c,r,g,t]=newToolFields.staircase.map(v);if(!good(w,c,r,g,t)||!Number.isInteger(c))break;r/=1000;g/=1000;t/=1000;let waist=w*Math.sqrt((c*g)**2+(c*r)**2)*t,steps=w*.5*r*g*c;n=waist+steps;x=["Waist slab volume: "+waist.toFixed(3)+" m³","Step volume: "+steps.toFixed(3)+" m³","Total concrete: "+n.toFixed(3)+" m³"];break;}
-case "cost":{let [a,r,e]=newToolFields.cost.map(v);if(!good(a,r)||!Number.isFinite(e)||e<0)break;n=a*r+e;x=["Base estimate: ₹"+(a*r).toLocaleString("en-IN"),"Additional cost: ₹"+e.toLocaleString("en-IN"),"Estimated total: ₹"+n.toLocaleString("en-IN")];break;}
+cost:["builtArea","rateSqm","extraCost"]
+};
+
+function clearNewTool(name) {
+    (newToolFields[name] || []).forEach(function(id) {
+        const field = document.getElementById(id);
+        if (field) field.value = "";
+    });
+    const result = document.getElementById(name + "Result");
+    if (result) result.innerHTML = "";
 }
-out.innerHTML=x.length?x.join("<br>"):"Please enter valid values in all fields.";
+
+function calculateNewTool(name) {
+    const ids = newToolFields[name];
+    const out = document.getElementById(name + "Result");
+    if (!ids || !out) return;
+    const values = ids.map(function(id) {
+        const field = document.getElementById(id);
+        return field && field.value.trim() !== "" ? Number(field.value) : NaN;
+    });
+    const validPositive = function(value) { return Number.isFinite(value) && value > 0; };
+    const allPositive = function() { return values.every(validPositive); };
+    const fmt = function(value) { return value.toLocaleString("en-IN", {maximumFractionDigits: 3}); };
+    let lines = [];
+
+    if (name === "brick" && allPositive()) {
+        const [l,h,t,a,b,c] = values;
+        const wallVolume = l*h*t;
+        const unitVolume = ((a+10)*(b+10)*(c+10))/1000000000;
+        const count = Math.ceil(wallVolume/unitVolume);
+        lines = ["Wall volume: "+fmt(wallVolume)+" m³", "Estimated units: "+fmt(count), "With 5% allowance: "+fmt(Math.ceil(count*1.05))];
+    } else if (name === "column" && allPositive() && Number.isInteger(values[3])) {
+        const [w,d,h,count] = values;
+        const volume = w*d*h*count;
+        lines = ["Total concrete: "+fmt(volume)+" m³", "Dry volume guide (×1.54): "+fmt(volume*1.54)+" m³"];
+    } else if (name === "excavation" && allPositive()) {
+        const [l,w,d] = values, volume=l*w*d;
+        lines = ["Excavation volume: "+fmt(volume)+" m³", "With 10% allowance: "+fmt(volume*1.1)+" m³"];
+    } else if (name === "plaster" && allPositive() && Number.isInteger(values[2])) {
+        const [l,h,sides,thickness] = values, area=l*h*sides, wet=area*thickness/1000;
+        lines = ["Plaster area: "+fmt(area)+" m²", "Wet mortar volume: "+fmt(wet)+" m³", "Dry mortar guide (×1.33): "+fmt(wet*1.33)+" m³"];
+    } else if (name === "paint" && allPositive() && Number.isInteger(values[2])) {
+        const [l,h,coats,coverage] = values, area=l*h;
+        lines = ["Paintable area: "+fmt(area)+" m²", "Total coat area: "+fmt(area*coats)+" m²", "Estimated paint: "+fmt(area*coats/coverage)+" litres"];
+    } else if (name === "tile" && values.slice(0,4).every(validPositive) && Number.isFinite(values[4]) && values[4]>=0) {
+        const [l,w,tl,tw,waste] = values, area=l*w, tileArea=tl*tw/1000000;
+        lines = ["Floor area: "+fmt(area)+" m²", "Tiles including "+waste+"% wastage: "+fmt(Math.ceil(area/tileArea*(1+waste/100)))+" nos"];
+    } else if (name === "road" && allPositive()) {
+        const [l,w,thickness] = values;
+        lines = ["Road area: "+fmt(l*w)+" m²", "Layer volume: "+fmt(l*w*thickness/1000)+" m³"];
+    } else if (name === "footing" && allPositive() && Number.isInteger(values[3])) {
+        const [l,w,d,count] = values, one=l*w*d, total=one*count;
+        lines = ["Volume per footing: "+fmt(one)+" m³", "Total concrete: "+fmt(total)+" m³"];
+    } else if (name === "staircase" && allPositive() && Number.isInteger(values[1])) {
+        const [width,count,riseMm,goingMm,thicknessMm] = values;
+        const rise=riseMm/1000, going=goingMm/1000, thickness=thicknessMm/1000;
+        const waist=width*Math.sqrt((count*going)**2+(count*rise)**2)*thickness;
+        const steps=width*0.5*rise*going*count;
+        lines = ["Waist slab volume: "+fmt(waist)+" m³", "Step volume: "+fmt(steps)+" m³", "Total concrete: "+fmt(waist+steps)+" m³"];
+    } else if (name === "cost" && validPositive(values[0]) && validPositive(values[1]) && Number.isFinite(values[2]) && values[2]>=0) {
+        const [area,rate,extra] = values, base=area*rate;
+        lines = ["Base estimate: ₹"+fmt(base), "Additional cost: ₹"+fmt(extra), "Estimated total: ₹"+fmt(base+extra)];
+    }
+
+    out.innerHTML = lines.length ? lines.join("<br>") : "Please fill every field with a valid positive value. Wastage and additional cost may be zero.";
 }
 
 function convertUnit() {
