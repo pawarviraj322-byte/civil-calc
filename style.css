@@ -17,3 +17,29 @@
 .formula-list{display:grid;gap:10px;margin-top:16px}
 .formula-item{padding:14px;border:1px solid var(--line);border-radius:11px;background:#f8fafc;color:var(--ink);font-size:13px;line-height:1.7}
 .formula-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
+/* Kolhapur rates and civil quiz */
+.feature-card{border-color:#cfe2f5;background:linear-gradient(120deg,#fff,#f5faff)}
+.rate-banner{display:flex;flex-direction:column;gap:5px;padding:15px 17px;border-radius:13px;background:#edf6ff;border:1px solid #d4e8fa;color:#185c91;font-size:13px}
+.rate-banner span{font-size:11px;color:#627e97}
+.rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.rate-tile{display:flex;flex-direction:column;gap:6px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#fbfdff}
+.rate-tile span{font-size:11px;color:#64788c;font-weight:700}
+.rate-tile strong{font-size:19px;letter-spacing:-.5px;color:#145d94}
+.rate-tile small{font-size:10px;color:#8795a4}
+.rate-sources{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0 22px;font-size:11px}
+.rate-sources strong{width:100%;color:#344b61}
+.rate-sources a{color:#1677d2;text-decoration:none}
+.rate-subhead{font-size:16px;margin:10px 0}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:800;color:#60758a;margin:10px 0}
+.quiz-progress{height:7px;border-radius:99px;background:#e8eef4;overflow:hidden;margin-bottom:22px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1677d2,#48b5ef);transition:width .2s}
+.quiz-question{font-size:19px;font-weight:800;line-height:1.4;margin:14px 0 17px;color:#1b3045}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{width:100%;text-align:left!important;background:#f8fafc!important;color:#30485e!important;border:1px solid #dce5ee!important;border-radius:11px!important;padding:14px 15px!important;font-size:13px!important;font-weight:700!important}
+.quiz-option:disabled{opacity:1;cursor:default}
+.quiz-option.correct{background:#e9f8ef!important;border-color:#8ed0a8!important;color:#176d4a!important}
+.quiz-option.wrong{background:#fff0ef!important;border-color:#e9aaa5!important;color:#a43e38!important}
+.quiz-feedback{min-height:48px;margin-top:14px;padding:12px;border-radius:10px;background:#f1f6fa;color:#36536b;font-size:12px;line-height:1.6}
+#quizNext:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.rate-grid{grid-template-columns:1fr 1fr}.rate-tile{padding:12px}.rate-tile strong{font-size:16px}.quiz-question{font-size:17px}}
