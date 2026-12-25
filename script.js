@@ -459,3 +459,45 @@ function deleteBBSHistory() {
     }
 
 }
+
+function convertUnit() {
+
+    let value = parseFloat(document.getElementById("unitValue").value);
+    let from = document.getElementById("unitFrom").value;
+    let to = document.getElementById("unitTo").value;
+
+    if (isNaN(value)) {
+        alert("Please enter a value");
+        return;
+    }
+
+    const factors = {
+        m: 1,
+        mm: 0.001,
+        ft: 0.3048,
+        m2: 1,
+        ft2: 0.09290304,
+        m3: 1,
+        ft3: 0.02831685
+    };
+
+    const groups = {
+        m: "length",
+        mm: "length",
+        ft: "length",
+        m2: "area",
+        ft2: "area",
+        m3: "volume",
+        ft3: "volume"
+    };
+
+    if (groups[from] !== groups[to]) {
+        alert("Please select compatible units!");
+        return;
+    }
+
+    let result = value * factors[from] / factors[to];
+
+    document.getElementById("unitResult").innerHTML =
+        "Result: " + result.toFixed(4) + " " + to;
+}
