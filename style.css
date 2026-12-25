@@ -43,3 +43,32 @@
 .quiz-feedback{min-height:48px;margin-top:14px;padding:12px;border-radius:10px;background:#f1f6fa;color:#36536b;font-size:12px;line-height:1.6}
 #quizNext:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){.rate-grid{grid-template-columns:1fr 1fr}.rate-tile{padding:12px}.rate-tile strong{font-size:16px}.quiz-question{font-size:17px}}
+
+
+/* One UI-inspired responsive adaptive theme */
+:root{color-scheme:light;--navy:#10243a;--ink:#172b40;--muted:#718096;--line:#e3eaf1;--bg:#f3f6fa}
+body{transition:background-color .25s,color .25s}
+.theme-toggle{border:1px solid #ffffff40;background:#ffffff18;color:#fff;border-radius:999px;padding:9px 13px;font:700 11px 'DM Sans',Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.topbar{gap:12px}
+@media(max-width:420px){.topbar-tag{display:none}.theme-toggle{font-size:10px;padding:8px 11px}}
+@media(prefers-color-scheme:dark){
+ html:not([data-theme="light"]){color-scheme:dark}
+}
+html[data-theme="dark"]{color-scheme:dark;--navy:#101820;--ink:#edf3f8;--muted:#a5b3c1;--line:#344451;--bg:#101820}
+html[data-theme="dark"] body{background:#101820;color:#edf3f8}
+html[data-theme="dark"] .topbar{background:#090f14}
+html[data-theme="dark"] .hero{background:linear-gradient(125deg,#172b3c,#183d57)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .calculator,html[data-theme="dark"] .tool-finder{background:#1b2934;border-color:#344451;color:#edf3f8;box-shadow:none}
+html[data-theme="dark"] .card-copy strong,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .calc-heading h2,html[data-theme="dark"] .quiz-question,html[data-theme="dark"] .rate-subhead,html[data-theme="dark"] .history-heading h3{color:#edf3f8}
+html[data-theme="dark"] .card-copy small,html[data-theme="dark"] .search-status,html[data-theme="dark"] label small{color:#a5b3c1}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#111c25;border-color:#40515f;color:#edf3f8}
+html[data-theme="dark"] .filter-chip,html[data-theme="dark"] .quiz-option{background:#243541!important;border-color:#40515f!important;color:#e5edf4!important}
+html[data-theme="dark"] .filter-chip.active{background:#173c58!important;border-color:#367eae!important;color:#b9e2ff!important}
+html[data-theme="dark"] .note-strip,html[data-theme="dark"] .rate-banner,html[data-theme="dark"] .rate-tile,html[data-theme="dark"] .formula-item,html[data-theme="dark"] .quiz-feedback{background:#223440;border-color:#3b5262;color:#d2e2ed}
+html[data-theme="dark"] .rate-tile strong{color:#8bcaff}
+html[data-theme="dark"] .result-box{background:#17372c;border-color:#32664f;color:#a9e7c5}
+html[data-theme="dark"] footer{border-color:#344451;color:#9babb9}
+html[data-theme="dark"] .calculator .clear{background:#2a3945;color:#dbe5ed}
+html[data-theme="dark"] .secondary-button,html[data-theme="dark"] .pdf-button{background:#20394b!important;color:#b9e2ff!important;border-color:#365a73!important}
+html[data-theme="dark"] .quiz-option.correct{background:#17372c!important;border-color:#397b58!important;color:#a9e7c5!important}
+html[data-theme="dark"] .quiz-option.wrong{background:#422725!important;border-color:#87504b!important;color:#ffc2bb!important}
