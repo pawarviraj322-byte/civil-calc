@@ -581,3 +581,32 @@ function convertUnit() {
     document.getElementById("unitResult").innerHTML =
         "Result: " + result.toFixed(4) + " " + to;
 }
+
+
+// Homepage calculator search and category filters
+let activeToolCategory = "all";
+function filterTools() {
+    const input = document.getElementById("toolSearch");
+    const grid = document.getElementById("toolsGrid");
+    if (!input || !grid) return;
+    const query = input.value.trim().toLowerCase();
+    const cards = Array.from(grid.querySelectorAll(".card"));
+    let visible = 0;
+    cards.forEach(function(card) {
+        const matchesText = card.textContent.toLowerCase().includes(query);
+        const matchesCategory = activeToolCategory === "all" || card.dataset.category === activeToolCategory;
+        const show = matchesText && matchesCategory;
+        card.hidden = !show;
+        if (show) visible++;
+    });
+    const status = document.getElementById("toolSearchStatus");
+    if (status) status.textContent = "Showing " + visible + " of " + cards.length + " calculators";
+}
+function setToolFilter(category, button) {
+    activeToolCategory = category;
+    document.querySelectorAll(".filter-chip").forEach(function(chip) {
+        chip.classList.toggle("active", chip === button);
+        chip.setAttribute("aria-pressed", chip === button ? "true" : "false");
+    });
+    filterTools();
+}
