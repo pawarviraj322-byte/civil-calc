@@ -610,3 +610,36 @@ function setToolFilter(category, button) {
     });
     filterTools();
 }
+
+function calculateArea(){
+ const l=Number(document.getElementById("areaLength").value), w=Number(document.getElementById("areaWidth").value);
+ const raw=document.getElementById("areaCount").value, count=raw===""?1:Number(raw), out=document.getElementById("areaResult");
+ if(!(l>0&&w>0&&Number.isInteger(count)&&count>0)){out.textContent="Enter a valid length, width and whole-number quantity.";return;}
+ const area=l*w*count, fmt=n=>n.toLocaleString("en-IN",{maximumFractionDigits:3});
+ out.innerHTML="Area per section: "+fmt(l*w)+" m²<br>Total area: <strong>"+fmt(area)+" m²</strong><br>Square feet: "+(area*10.7639).toLocaleString("en-IN",{maximumFractionDigits:2})+" ft²";
+}
+function clearArea(){["areaLength","areaWidth"].forEach(id=>document.getElementById(id).value="");document.getElementById("areaCount").value="1";document.getElementById("areaResult").innerHTML="";}
+function escapeReportText(value){return String(value).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});}
+function downloadCalculatorPdf(section){
+ const title=section.querySelector("h2")?section.querySelector("h2").textContent:"Civil Calc Report";
+ const fields=Array.from(section.querySelectorAll("input,select")).map(function(el){
+  const lab=section.querySelector('label[for="'+el.id+'"]');
+  return el.value.trim()?'<tr><th>'+escapeReportText(lab?lab.textContent:el.id)+'</th><td>'+escapeReportText(el.value)+'</td></tr>':"";
+ }).join("");
+ const result=section.querySelector(".result-box");
+ const resultHtml=result&&result.innerText.trim()?result.innerHTML:"No result yet. Calculate first, then create the report.";
+ const win=window.open("","_blank");
+ if(!win){alert("Please allow pop-ups to create your PDF report.");return;}
+ const page='<!doctype html><html><head><title>'+escapeReportText(title)+'</title><style>body{font-family:Arial;padding:30px;color:#172b40}h1{color:#10243a}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;border:1px solid #d9e2ea;padding:10px}th{background:#f1f5f9;width:45%}.result{padding:15px;border:1px solid #cfe5d8;background:#f1faf5;line-height:1.8}small{color:#718096}</style></head><body><h1>CIVIL CALC</h1><h2>'+escapeReportText(title)+'</h2><p><small>Generated: '+new Date().toLocaleString()+'</small></p><h3>Entered measurements</h3><table>'+fields+'</table><h3>Calculation result</h3><div class="result">'+resultHtml+'</div><p><small>Indicative calculation. Verify measurements and project specifications.</small></p><script>window.onload=function(){window.print();};<\/script></body></html>';
+ win.document.open();win.document.write(page);win.document.close();
+}
+function addPdfButtons(){
+ document.querySelectorAll(".calculator").forEach(function(section){
+  if(section.querySelector(".pdf-button"))return;
+  const btn=document.createElement("button");btn.type="button";btn.className="pdf-button";btn.textContent="Download PDF report";
+  btn.addEventListener("click",function(){downloadCalculatorPdf(section);});
+  const heading=section.querySelector(".calc-heading");
+  if(heading)heading.insertAdjacentElement("afterend",btn);else section.insertBefore(btn,section.firstChild.nextSibling);
+ });
+}
+addPdfButtons();
