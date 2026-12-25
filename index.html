@@ -90,7 +90,7 @@
 <label for="landValue">Enter area</label><input type="number" id="landValue" min="0" step="any" placeholder="Enter land area">
 <label for="landUnit">Unit</label><select id="landUnit"><option value="sqft">Square feet (sq ft)</option><option value="guntha">Guntha</option><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="sqm">Square metre (m²)</option></select>
 <div class="button-row"><button onclick="convertLandArea()">🔄 Convert area</button><button class="clear" onclick="document.getElementById('landValue').value='';document.getElementById('landResult').innerHTML=''">🧹 Clear</button></div><div id="landResult" class="result-box"></div><p class="fine-print">Guntha conversion uses 1 guntha = 1,089 sq ft; local land records and conventions may vary. Verify official measurements.</p></section>
-</main><footer>© 2026 CIVIL CALC <span>MADE FOR BETTER BUILDING</span></footer><script src="script.js"></script><script>
+</main><footer>© 2026 CIVIL CALC <span>MADE FOR BETTER BUILDING</span></footer><script src="script.js?v=20261225-2"></script><script>
 function calculateArea(){
  const l=parseFloat(document.getElementById("areaLength").value);
  const w=parseFloat(document.getElementById("areaWidth").value);
