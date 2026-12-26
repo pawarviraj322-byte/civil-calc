@@ -72,3 +72,59 @@ html[data-theme="dark"] .calculator .clear{background:#2a3945;color:#dbe5ed}
 html[data-theme="dark"] .secondary-button,html[data-theme="dark"] .pdf-button{background:#20394b!important;color:#b9e2ff!important;border-color:#365a73!important}
 html[data-theme="dark"] .quiz-option.correct{background:#17372c!important;border-color:#397b58!important;color:#a9e7c5!important}
 html[data-theme="dark"] .quiz-option.wrong{background:#422725!important;border-color:#87504b!important;color:#ffc2bb!important}
+
+
+/* Civil Calc — QS CivilCalc-inspired card redesign */
+:root{--navy:#174a86;--ink:#20242a;--muted:#777f87;--line:#e4e4df;--bg:#f7f8f4}
+body{background:var(--bg);color:var(--ink)}
+.topbar{height:88px;background:#fff;color:#172b40;border-bottom:1px solid #e9e9e5;box-shadow:0 2px 12px #172b4008}
+.brand{color:#172b40}.brand-icon{background:#174a86;border-radius:15px;width:52px;height:52px}.brand strong{font-size:20px;letter-spacing:-.5px}.brand strong span{color:#e56c36}.brand small{color:#77818b;letter-spacing:1.2px}
+.topbar-tag{color:#718096}.theme-toggle{background:#eef4fb;color:#174a86;border:1px solid #dce8f5}
+.page-wrap{width:min(100% - 40px,1040px)}
+.hero{border-radius:24px;background:linear-gradient(120deg,#153f70,#2469a8);margin:26px 0 30px;padding:34px 36px}
+.hero h1{font-size:clamp(30px,5vw,42px)}
+.section-heading{margin:30px 0 18px}
+.section-heading h2{font-size:24px;color:#282c30}
+.tool-count{background:#eaf1fb;color:#245c99;padding:7px 10px;border-radius:99px}
+.tool-finder{border-radius:20px;padding:19px;border-color:#e8e8e2;box-shadow:0 4px 16px #172b4007}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{min-height:238px;padding:25px 23px;border-radius:25px;border:1px solid #e0e0db;background:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:17px;box-shadow:0 2px 5px #172b4005}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17375212;border-color:#c8d9eb}
+.card-icon{width:96px;height:96px;border-radius:22px;font-size:35px;background:#eaf2ff;color:#245b9d}
+.card-copy{gap:9px}
+.card-copy strong{font-size:18px;line-height:1.35;color:#20242a}
+.card-copy small{font-size:15px;line-height:1.55;color:#777f87}
+.card-arrow{position:absolute;right:22px;bottom:23px;color:#245b9d;font-size:22px}
+.card{position:relative;padding-bottom:53px}
+.feature-card{background:#fff}
+.note-strip{border-radius:16px;font-size:12px}
+.calculator{border-radius:22px}
+.calc-heading .card-icon{width:62px;height:62px;font-size:28px}
+footer{max-width:1040px}
+@media(max-width:600px){
+ .topbar{height:78px;padding:0 17px}.brand-icon{width:48px;height:48px}.brand strong{font-size:18px}.brand small{font-size:8px}
+ .page-wrap{width:calc(100% - 30px)}
+ .hero{margin:18px 0 25px;padding:27px 22px;border-radius:21px}
+ .hero-meta{gap:9px 13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .card{min-height:245px;padding:20px 15px 48px;border-radius:24px;gap:15px}
+ .card-icon{width:76px;height:76px;border-radius:19px;font-size:30px}
+ .card-copy strong{font-size:15px;line-height:1.4}
+ .card-copy small{font-size:13px;line-height:1.55}
+ .card-arrow{right:15px;bottom:16px}
+ .section-heading h2{font-size:19px}
+ .section-kicker{font-size:9px}
+ .tool-finder{padding:14px;border-radius:18px}
+ .calculator{margin:18px auto;padding:19px}
+ footer{margin-top:20px}
+}
+@media(max-width:350px){
+ .grid{gap:10px}.card{padding-left:12px;padding-right:12px;min-height:225px}
+ .card-copy strong{font-size:13px}.card-copy small{font-size:12px}
+}
+html[data-theme="dark"] .topbar{background:#101820;color:#edf3f8;border-color:#344451}
+html[data-theme="dark"] .brand{color:#edf3f8}
+html[data-theme="dark"] .topbar-tag{color:#a5b3c1}
+html[data-theme="dark"] .card{background:#1b2934;border-color:#344451}
+html[data-theme="dark"] .card-copy strong{color:#edf3f8}
+html[data-theme="dark"] .card-copy small{color:#a5b3c1}
